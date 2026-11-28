@@ -70,7 +70,7 @@ def predict(data: PatientData):
     try:
         df = pd.DataFrame([data.features])
         probs = model.predict_proba(df)[0]
-        malignant_prob = float(probs[1])
+        malignant_prob = float(probs[0])
         is_malignant = malignant_prob >= DECISION_THRESHOLD
 
         # Increment Redis Counter (Fail-safe: prediction won't break if Redis fails)
